@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>ChainChainChain</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden;
+                 -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     /* winit sizes the canvas backing store from its CSS size × devicePixelRatio. */
     #game-canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; outline: none; }
     #error { display: none; position: fixed; inset: 0; color: #fff; font: 16px sans-serif;
@@ -24,10 +25,12 @@
     if (!navigator.gpu) {
       showError("このブラウザは WebGPU に対応していません。最新の Chrome / Edge / Safari をお使いください。");
     } else {
-      // `make publish` replaces 33d4616 with the commit hash so each release gets
+      // `make publish` replaces ad89578 with the commit hash so each release gets
       // unique URLs and browsers never run a stale cached wasm. Left as-is in local dev.
-      const BUILD_ID = "33d4616";
+      const BUILD_ID = "ad89578";
       const q = BUILD_ID.startsWith("__") ? "" : "?v=" + BUILD_ID;
+      // Keyboard input needs the canvas to have focus.
+      document.getElementById("game-canvas").focus();
       import("./pkg/chain_chain_chain.js" + q)
         .then((m) => m.default({ module_or_path: "./pkg/chain_chain_chain_bg.wasm" + q }))
         .catch((e) => { console.error(e); showError("起動に失敗しました: " + e); });
