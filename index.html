@@ -24,9 +24,9 @@
     if (!navigator.gpu) {
       showError("このブラウザは WebGPU に対応していません。最新の Chrome / Edge / Safari をお使いください。");
     } else {
-      // `make publish` replaces 17ed803 with the commit hash so each release gets
+      // `make publish` replaces 33d4616 with the commit hash so each release gets
       // unique URLs and browsers never run a stale cached wasm. Left as-is in local dev.
-      const BUILD_ID = "17ed803";
+      const BUILD_ID = "33d4616";
       const q = BUILD_ID.startsWith("__") ? "" : "?v=" + BUILD_ID;
       import("./pkg/chain_chain_chain.js" + q)
         .then((m) => m.default({ module_or_path: "./pkg/chain_chain_chain_bg.wasm" + q }))
